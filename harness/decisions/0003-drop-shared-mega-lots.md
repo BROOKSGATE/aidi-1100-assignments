@@ -1,0 +1,3 @@
+# Drop sales on shared mega-lots from training
+
+Sales on lots with more than 3 residential units or buildings in PLUTO 24v2 (3 lots in Queens, e.g. block 16350 lots 300 and 400 with up to 1,887 units) are dropped from training rows, but their prices stay in other sales' comparison sales. There, PLUTO's lot area, floor area and units describe a whole community, not the one- to three-family home sold, so the features are wrong for that row; the prices are real sales. In A5 a request on such a lot gets a "not supported" response. 27 development rows affected (`project/A3/evidence/data_check.md`). Decided 2026-12-14.

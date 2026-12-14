@@ -1,0 +1,21 @@
+# Data (large, downloadable)
+project/data/raw/*
+project/data/processed/*
+!project/data/**/.gitkeep
+*.xlsx
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+.vscode/
+
+# Secrets
+.env
+.claude/settings.local.json
