@@ -22,7 +22,7 @@ Every requirement in the [brief](brief.md), in working order. Status: ⬜ to do,
 | 1.4 | Local commit of the harness (push comes at F.2) | Agent, after you say so | git (local) | ✅ 2026-12-14, with Parts 2–3 |
 | 1.5 | Walk test: fresh session, "what do I do for A3?" | You start it; agent records | `A3.md` › Walk test, `evidence/walk-test-1.md` | 🟡 test 1 done; test 2 after commit |
 | 1.6 | Fix one thing from the walk test, commit | Agent | `PROJECT.md`, `workflow.md` | ✅ committed |
-| 1.7 | Write took / left out | Agent drafts, you trim | `A3.md` Part 1 | ⬜ |
+| 1.7 | Write took / left out | Agent drafts, you trim | `A3.md` Part 1 | ✅ drafted; you read and own it |
 | 2.1 | User and their decision; class, probability or both | `/grill-with-docs` | `A3.md` Part 2 | ✅ |
 | 2.2 | One example request (real PLUTO address + 2025 date) and response | `/grill-with-docs` + PLUTO lookup | `A3.md` Part 2 | ✅ 172-27 Brocher Road, 2025-09-15 |
 | 2.3 | What one row is; repeat sales of a lot | `/grill-with-docs` | `A3.md` Part 2, glossary | ✅ 0 duplicates, 6.7% on repeat lots |
@@ -41,6 +41,6 @@ Every requirement in the [brief](brief.md), in working order. Status: ⬜ to do,
 | 3.9 | Drift and explainability | 〃 | 〃 | ✅ 2026-12-14 |
 | 4.1 | ≥5 features: source + how built from address + date | Agent proposes, you choose | `A3.md` Part 4 | ✅ 8 features |
 | 4.2 | One tempting sales column left out, and why | 〃 | `A3.md` Part 4 | ✅ `BUILDING CLASS AT PRESENT` |
-| F.1 | Final check: jot notes, ≤4 per decision, no padding | Agent + stage "Done when" | `A3.md` | ⬜ |
+| F.1 | Final check: jot notes, ≤4 per decision, no padding | Agent + stage "Done when" | `A3.md` | ✅ 2026-12-15 |
 | F.2 | Push to public repo `aidi-1100-assignments`, walk test 2, submit link | Agent pushes after you say so; you submit | GitHub, course site | ⬜ |
 | R.1 | Recording ≤10 min, screen + voice + face | You, from `recording-notes.md` | video | ⬜ |
