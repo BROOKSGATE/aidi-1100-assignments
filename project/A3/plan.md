@@ -39,8 +39,8 @@ Every requirement in the [brief](brief.md), in working order. Status: ⬜ to do,
 | 3.7 | Hyperparameter tuning | 〃 | 〃 | ✅ 2026-12-14 |
 | 3.8 | Metrics | 〃 | 〃 | ✅ 2026-12-14 |
 | 3.9 | Drift and explainability | 〃 | 〃 | ✅ 2026-12-14 |
-| 4.1 | ≥5 features: source + how built from address + date | Agent proposes, you choose | `A3.md` Part 4 | ⬜ |
-| 4.2 | One tempting sales column left out, and why | 〃 | `A3.md` Part 4 | ⬜ |
+| 4.1 | ≥5 features: source + how built from address + date | Agent proposes, you choose | `A3.md` Part 4 | ✅ 8 features |
+| 4.2 | One tempting sales column left out, and why | 〃 | `A3.md` Part 4 | ✅ `BUILDING CLASS AT PRESENT` |
 | F.1 | Final check: jot notes, ≤4 per decision, no padding | Agent + stage "Done when" | `A3.md` | ⬜ |
 | F.2 | Push to public repo `aidi-1100-assignments`, walk test 2, submit link | Agent pushes after you say so; you submit | GitHub, course site | ⬜ |
 | R.1 | Recording ≤10 min, screen + voice + face | You, from `recording-notes.md` | video | ⬜ |

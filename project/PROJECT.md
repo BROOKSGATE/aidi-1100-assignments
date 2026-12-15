@@ -6,7 +6,7 @@ The one place that says where the work is. Update it when a step is approved.
 
 - **Assignment:** A3
 - **Stage file:** [`harness/stages/A3-understand-design.md`](../harness/stages/A3-understand-design.md)
-- **Current step:** 1 · Part 1 harness: drafted, steered, walk test 1 done before the commit (fix applied). Local commit made 2026-12-14 (author: Alexander King, GitHub noreply email). Step 2 · Part 2 framing done (2026-12-14). Step 3 data check done. Step 4 · Part 3 decisions done (2026-12-14; records in `harness/decisions/` 0001–0003). Next: step 5 · Part 4 features
+- **Current step:** 1 · Part 1 harness: drafted, steered, walk test 1 done before the commit (fix applied). Local commit made 2026-12-14 (author: Alexander King, GitHub noreply email). Step 2 · Part 2 framing done (2026-12-14). Step 3 data check done. Step 4 · Part 3 decisions done (2026-12-14; records in `harness/decisions/` 0001–0003). Part 3 fixes committed (0c822ab, 2026-12-15). Step 5 · Part 4 features done (2026-12-15). Next: step 6 · final check (plan rows 1.7, F.1), then push + walk test 2, then recording
 - **Checklist:** [`A3/plan.md`](A3/plan.md)
 
 | Assignment | State |

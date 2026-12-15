@@ -107,6 +107,18 @@ The date in a **request** that features and the **comparison window** are
 measured from.
 _Avoid_: as-of date, prediction date
 
+**Address lookup**:
+Turning a **request**'s address and ZIP into a **BBL** by cleaning the address and matching it to **PLUTO**; the first step of every feature.
+_Avoid_: geocoding (that's one way to do it, not the step)
+
+**Not supported**:
+The **response** when a **request** can't be scored: the address finds no **lot**, the **lot** is a **shared mega-lot**, or its ZIP has no normal **comparison sales**.
+_Avoid_: error, unknown
+
+**Leakage**:
+A feature that uses information from after the **proposed sale date**, such as the sales workbook's `BUILDING CLASS AT PRESENT`; it makes scores look better than any real **request** could get.
+_Avoid_: cheating, data snooping
+
 **Drift**:
 A shift between the data the model learned from and the **requests** it gets
 in service, in feature values or in the share of `1`s predicted.
