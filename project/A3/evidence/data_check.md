@@ -95,3 +95,8 @@ PSI < 0.1 little change; 0.1–0.25 some; > 0.25 large.
 - 27 development rows sit on 3 huge shared lots (block 16350 lots 300 and 400, block 16340 lot 50: 411–1,887 units, up to 12.3M sq ft). PLUTO there describes a whole community, not the house sold.
 - Without those rows, rank (Spearman) correlations are moderate: `lotarea`–`lotfront` 0.91, `builtfar`–`lotarea` -0.70, `bldgarea`–`unitsres` 0.56; the rest below 0.6.
 - `yearbuilt` = 0: 17 development rows (35 in all); `bldgarea` = 0: 17 development rows (33 in all).
+
+## Sales column recorded after the sale
+
+- The 2025 workbook's "present" columns reflect the tax system as of 05/04/2026 (workbook header), after every 2025 sale.
+- `BUILDING CLASS AT PRESENT` differs from `BUILDING CLASS AT TIME OF SALE` on 48 eligible 2025 sales (0.6%): mostly one-family → two-family (A1/A2 → B3, 30 sales) and one-family → vacant land (A1 → V0, 3 sales).

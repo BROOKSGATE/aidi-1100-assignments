@@ -34,7 +34,7 @@ A later **eligible sale** of a **lot** that already sold in the same year; it is
 _Avoid_: resale, flip
 
 **Shared mega-lot**:
-A **lot** with more than 3 residential units or buildings in **PLUTO**, where many homes share one tax lot; its **PLUTO** facts describe the whole lot, not one home.
+A **lot** with more than 3 residential units or buildings in **PLUTO**, where many homes share one tax lot; its **PLUTO** facts describe the whole lot, not one home. Its sales stay as **comparison sales** for price, but not for size comparisons.
 _Avoid_: co-op lot, big lot
 
 **Duplicate sale**:
@@ -77,7 +77,7 @@ cross-validation.
 _Avoid_: train set (it also holds validation folds)
 
 **Size-rule benchmark**:
-Predicts `1` when a home's floor area is above the median floor area of its **comparison sales**; every model must beat it.
+Scores a home by its floor area ÷ the median floor area of its **comparison sales** (not on a **shared mega-lot**) and predicts `1` when that ratio is above 1; every model must beat its ROC AUC.
 _Avoid_: baseline (too vague), dummy model
 
 **Monthly fold**:
