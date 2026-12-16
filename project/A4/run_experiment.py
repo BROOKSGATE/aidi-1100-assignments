@@ -30,8 +30,7 @@ def size_rule(rows, config) -> pd.Series:
 
 
 def fit(config, tuned, rows):
-    build, _ = MODELS[config["model"]]
-    return build(config, tuned).fit(rows[config["features"]], rows["label"])
+    return MODELS[config["model"]]["build"](config, tuned).fit(rows[config["features"]], rows["label"])
 
 
 def probabilities(model, config, rows) -> pd.Series:
@@ -80,14 +79,14 @@ def update_results(config: dict, metrics: pd.DataFrame, version: str) -> None:
     table.to_csv(RESULTS, index=False, float_format="%.4f")
 
 
-def search(config, folds) -> pd.DataFrame:
-    """Score every setting on the same folds. Best mean ROC AUC first."""
-    tries = []
-    for tuned in sample_settings(config["search"]):
-        aucs = [roc_auc_score(test["label"], probabilities(fit(config, tuned, train), config, test))
-                for _, train, test in folds]
-        tries.append({**tuned, "mean_roc_auc": np.mean(aucs)})
-    return pd.DataFrame(tries).sort_values("mean_roc_auc", ascending=False, kind="stable")
+def search(config, folds) -> tuple[dict, pd.DataFrame]:
+    """Score every setting on the same folds. Returns the best one and the full list, best first."""
+    settings = sample_settings(config)
+    means = [np.mean([roc_auc_score(test["label"], probabilities(fit(config, tuned, train), config, test))
+                      for _, train, test in folds]) for tuned in settings]
+    tries = pd.DataFrame(settings).assign(mean_roc_auc=means)
+    tries = tries.sort_values("mean_roc_auc", ascending=False, kind="stable")
+    return settings[tries.index[0]], tries
 
 
 def shuffled_label_auc(config, tuned, folds, shuffles: int = 40) -> float:
@@ -122,17 +121,15 @@ def main(config_path: Path) -> None:
     if config["model"] == "size_rule":
         scores = {m: size_rule(test, config) for m, _, test in folds}
     else:
-        tries = search(config, folds)
-        tuned = {k: v.item() if hasattr(v, "item") else v
-                 for k, v in tries.drop(columns="mean_roc_auc").iloc[0].to_dict().items()}
-        tuned["l1_ratio"] = int(tuned["l1_ratio"])
+        tuned, tries = search(config, folds)
         scores = {m: probabilities(fit(config, tuned, train), config, test) for m, train, test in folds}
         shuffled = shuffled_label_auc(config, tuned, folds)
         tries.to_csv(out / "tries.csv", index=False, float_format="%.5f")
         pooled = calibration(pd.concat([t["label"] for _, _, t in folds]), pd.concat(scores.values()))
         pooled.to_csv(out / "calibration.csv", index_label="group", float_format="%.4f")
-        _, explain = MODELS[config["model"]]
-        (out / "importance.json").write_text(json.dumps(explain(fit(config, tuned, rows)), indent=1) + "\n")
+        explain = MODELS[config["model"]]["explain"]
+        importance = explain(fit(config, tuned, rows), rows[config["features"]])
+        (out / "importance.json").write_text(json.dumps(importance, indent=1) + "\n")
         (out / "best.json").write_text(json.dumps(
             {"settings": tuned, "tries": len(tries), "shuffled_label_roc_auc": round(shuffled, 4)}, indent=1) + "\n")
         print(f"Best of {len(tries)} tries: {tuned}. Shuffled labels: {shuffled:.3f}")
