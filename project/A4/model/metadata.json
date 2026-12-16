@@ -1,0 +1,44 @@
+{
+ "model_version": "1.0.0",
+ "experiment": "exp01-logistic",
+ "model": "logistic_regression",
+ "settings": {
+  "C": 0.03151805816722703,
+  "l1_ratio": 0
+ },
+ "trained_on": {
+  "from": "2025-01-02",
+  "to": "2025-06-30",
+  "homes": 3723
+ },
+ "pluto_version": "24v2",
+ "features_py_returns": [
+  "zipcode",
+  "bldgclass",
+  "bldgarea",
+  "lotarea",
+  "numfloors",
+  "age_at_sale",
+  "area_per_unit",
+  "size_vs_comparison"
+ ],
+ "model_features": [
+  "zipcode",
+  "bldgclass",
+  "lotarea",
+  "numfloors",
+  "age_at_sale",
+  "area_per_unit",
+  "size_vs_comparison"
+ ],
+ "decision_threshold": 0.5,
+ "table_sha256": "cb581fbe00c6dfb2c297f7e950b7437bf203c5e1a609a5f8f786a1189ca534a5",
+ "model_sha256": "2f3637eabe792ca722dd48c4a4a95d063397fd7cfc249f13544463148645f94a",
+ "holdout": "project/A4/experiments/holdout.md",
+ "packages": {
+  "scikit-learn": "1.10.0",
+  "pandas": "3.1.2",
+  "numpy": "2.5.5",
+  "joblib": "1.6.0"
+ }
+}

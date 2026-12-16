@@ -33,9 +33,9 @@ Every requirement in the [brief](brief.md), in working order. Status: ⬜ to do,
 | 4.4 | Explainability: coefficients or SHAP; does it make sense for a Queens home? | 〃 | 3.4 | 〃 | ⬜ |
 | 4.5 | Splits: class share and PSI on 2–3 key features; what it means for A5 | 〃 | 2.4 | 〃 | ⬜ |
 | 4.6 | What changed from A3, and why | 〃 | 3.5 | 〃 | ⬜ |
-| 5.1 | Trained model + metadata: version, training dates, PLUTO version, feature order, 0.5 cut-off | Agent | 3.5 | `model/` | ⬜ |
+| 5.1 | Trained model + metadata: version, training dates, PLUTO version, feature order, 0.5 cut-off | Agent | 3.5 | `model/` | ✅ 2026-12-15 |
 | 5.2 | Feature module imports on its own | Agent | 2.2 | test | ✅ 2026-12-15 |
-| 5.3 | One saved example: raw inputs, features, prediction | Agent | 5.1 | `model/` | ⬜ |
+| 5.3 | One saved example: raw inputs, features, prediction | Agent | 5.1 | `model/` | ✅ 2026-12-15 |
 | F.1 | Final check: jot notes, ≤4 per point, every acceptance check passes | Agent | 5.3 | `A4.md` | ⬜ |
 | F.2 | Push, then submit the repo link | Agent pushes after you say so; you submit | F.1 | GitHub, course site | ⬜ |
 | R.1 | Recording ≤10 min, screen + voice + face: run the pipeline, show checks passing, experiments, chosen model | You | F.1 | video | ⬜ |
