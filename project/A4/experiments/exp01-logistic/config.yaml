@@ -1,0 +1,19 @@
+name: exp01-logistic
+parent: exp00-size-rule
+change: "Logistic regression instead of the size rule"
+expectation: "Mean ROC AUC about 0.78. Building class, age and lot size add something, but the strongest clue is the size comparison the benchmark already has. Written 2026-12-15, before the run."
+
+dataset_version: v1-no-megalots   # January-June 2025, without shared mega-lots
+table_sha256: cb581fbe00c6dfb2c297f7e950b7437bf203c5e1a609a5f8f786a1189ca534a5
+test_months: [2, 3, 4, 5, 6]      # each fold trains on every earlier month of 2025
+
+features: [zipcode, bldgclass, lotarea, numfloors, age_at_sale, area_per_unit, size_vs_comparison]
+model: logistic_regression
+settings:
+  logged: [lotarea, area_per_unit, size_vs_comparison]
+  rare_class_under: 10            # building classes with fewer training sales become "other"
+search:                           # random search, scored by mean ROC AUC on the folds
+  tries: 30
+  seed: 0
+  C: [0.001, 100]                 # low = hold the weights back more; drawn on a log scale
+  l1_ratio: [0, 1]                # 0 = shrink weights (L2), 1 = can drop features (L1)
