@@ -16,8 +16,8 @@ comes whether the home will sell above the **comparison median** of its ZIP
    | Assignment | Stage file | Brief |
    |---|---|---|
    | A3 · research and design (no model code) | [`harness/stages/A3-understand-design.md`](harness/stages/A3-understand-design.md) | [`project/A3/brief.md`](project/A3/brief.md) |
-   | A4 · data pipeline, train, compare | [`harness/stages/A4-build-validate.md`](harness/stages/A4-build-validate.md) | not released yet |
-   | A5 · serve with FastAPI, monitor drift | [`harness/stages/A5-release.md`](harness/stages/A5-release.md) | not released yet |
+   | A4 · data pipeline, train, compare | [`harness/stages/A4-build-validate.md`](harness/stages/A4-build-validate.md) | [`project/A4/brief.md`](project/A4/brief.md) |
+   | A5 · serve with FastAPI, monitor drift | [`harness/stages/A5-release.md`](harness/stages/A5-release.md) | released; save it when A5 starts |
    | After each assignment | [`harness/stages/learn.md`](harness/stages/learn.md) | — |
 
 3. Work in the loop in [`harness/workflow.md`](harness/workflow.md): plan →
@@ -40,7 +40,8 @@ A question or a read needs no stage.
 - **No future information.** Every feature and label uses only what was known
   the day before the sale date.
 - **Same feature code for training and serving.** A4 and A5 build features
-  from an address and a date with the same code.
+  with the same code: PLUTO record + sale date + past sales in, features out.
+  A5 finds the lot from the address first.
 - **Check facts in the real data, not from memory:** column names, counts,
   share of `1`s. Say which file and filter each number came from.
 - **Explain a score before trusting it:** compare it with the benchmark, rule

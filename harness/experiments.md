@@ -7,7 +7,9 @@ something different, the brief wins.
 ## Before the first experiment
 
 - Write the winner rule and the metrics down first ([decision 0004](decisions/0004-winner-rule-and-served-model.md)). Changing them after seeing scores is picking the answer you like.
+- When a model has two runs, the later run replaces the earlier one only if its mean ROC AUC is higher and it wins at least 4 of the 5 folds. Otherwise the earlier run represents that model in decision 0004's comparison. Set 2026-12-15, before any score.
 - Fix the 5 **monthly folds** once. Every model and the **size-rule benchmark** are scored on the same rows.
+- Name each **dataset version** (e.g. `v1-no-megalots`) and use that name in every config.
 - Record the SHA-256 (a file fingerprint) of each raw data file. NYC can reissue a workbook under the same name.
 
 ## What each number decides
@@ -50,6 +52,9 @@ Commit the code before a run you plan to keep, so its git commit matches what ra
 ## Rules inside each fold
 
 - Anything learned from data is fitted on that fold's training months only: fill-in medians, scaling, rare-class grouping, encoding, feature selection, tuning choices that look at the target.
+- Select features before tuning, on the training months, so the search doesn't tune around a feature that is then dropped.
+- Overlap limit for logistic regression: rank correlation 0.7, VIF 5 (measured with the ZIP columns in). Above either, keep one of the pair or say why not.
+- If selection runs per fold, report how much the chosen features differ between folds. A feature picked in one fold only is probably noise.
 - The test month may hold a building class or ZIP the training months never had. The pipeline must handle it, not crash.
 - A **comparison window** may reach back into earlier months; it must end the day before the sale.
 
@@ -71,7 +76,7 @@ Say how many tries were made when reporting it.
 - The data loader returns the **development period** by default. Loading the **holdout** needs an explicit flag.
 - Data checks count too: a table that guides a choice uses development rows only. (A3 slip: a full-year table gave 23 building classes; January–June has 18.)
 - Before opening it, commit the final config and get the human's "approved".
-- Open it once. Score the benchmark and both tuned models in that one run, with the winner already named. Log the date, git commit and scores in `project/A4/experiments/holdout.md`.
+- Open it once. Score the chosen model and the benchmark in that one run, with the winner already named. The runner-up isn't scored, so nobody can ask whether the holdout helped choose. Log the date, git commit and scores in `project/A4/experiments/holdout.md`.
 - If the code crashed before any score was shown, fix it, log it and run again.
 
 **If the holdout score is much lower than the folds:** report it and explain

@@ -1,2 +1,7 @@
 pandas==3.1.2
 openpyxl==3.1.5
+scikit-learn==1.10.0
+catboost==1.2.10
+pyyaml==6.0.5
+joblib==1.6.0
+pytest==9.2.0
