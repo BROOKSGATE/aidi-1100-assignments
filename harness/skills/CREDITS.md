@@ -14,6 +14,7 @@ All three sources are MIT licensed. Read before installing on 2026-12-14.
 | `decision-ladder` | [ICM template](https://github.com/bipin-a/icm-software-workspace-template/tree/main/.agents/skills/decision-ladder) | Path to voice |
 | `ketchup` | [ICM template](https://github.com/bipin-a/icm-software-workspace-template/tree/main/.agents/skills/ketchup) | Pull-request and multi-agent parts removed |
 | `handoff` | [ICM template](https://github.com/bipin-a/icm-software-workspace-template/tree/main/.agents/skills/handoff) (from mattpocock) | Note saved to `project/HANDOFF.md`; PR and advisor parts removed |
+| `manage` | Written for this repo, using rules from the [ICM template](https://github.com/bipin-a/icm-software-workspace-template) (`workflows/03_build`, `_shared/engineering/safeguards.md`; read 2026-12-15) | Task sizes and card are our own |
 
 Each skill's full text lives here. `.claude/skills/<name>/SKILL.md` is a
 pointer so Claude Code can find it; it holds no procedure.

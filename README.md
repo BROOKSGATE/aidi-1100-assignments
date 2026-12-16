@@ -20,6 +20,7 @@ AGENTS.md                entry file: project, rules, routes, working style
 harness/                 how the agent works
   stages/                one stage file per assignment, plus Learn
   skills/                skill text and CREDITS.md (sources, licences)
+  experiments.md         how to run, record and compare model runs
   GLOSSARY.md            domain terms
   voice.md               how to write
   decisions/             decision records (created when first needed)

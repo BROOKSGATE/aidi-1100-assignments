@@ -78,17 +78,26 @@ def main() -> None:
     for k, g in rows.groupby(rows["date"].dt.month):
         L.append(f"| 2025-{k:02d} | {len(g):,} | {g['label'].mean():.1%} |")
 
+    # Development rows only: this table guides preprocessing, so the holdout stays out of it.
+    dev = rows[rows["split"].str.startswith("dev")]
     num = [c for c in FEATS if c not in ("bldgclass", "zipcode")]
-    L += ["", "## PLUTO 24v2 columns on training rows", "",
+    L += ["", "## PLUTO 24v2 columns on development rows", "",
           "| Column | Missing | Zero | Min | Median | Max | Skew |", "|---|---|---|---|---|---|---|"]
     for c in num:
-        x = rows[c]
+        x = dev[c]
         L.append(f"| `{c}` | {x.isna().sum()} | {(x == 0).sum()} | {x.min():g} | {x.median():g} | {x.max():g} | {x.skew():.1f} |")
-    L += ["", f"`bldgclass`: {rows['bldgclass'].nunique()} values; top: "
-          + ", ".join(f"{k} {v}" for k, v in rows["bldgclass"].value_counts().head(6).items()),
-          f"`zipcode`: {rows['zipcode'].nunique()} values", ""]
+    L += ["", f"`bldgclass`: {dev['bldgclass'].nunique()} values; top: "
+          + ", ".join(f"{k} {v}" for k, v in dev["bldgclass"].value_counts().head(6).items()),
+          f"`zipcode`: {dev['zipcode'].nunique()} values", ""]
 
-    dev = rows[rows["split"].str.startswith("dev")]
+    fit = dev[~((dev["unitsres"] > 3) | (dev["numbldgs"] > 3))]
+    L += ["## Rows the models train on (development, without shared mega-lots)", "",
+          f"- rows: {len(fit):,} ({len(dev) - len(fit)} on shared mega-lots dropped)",
+          f"- ZIPs: {fit['zipcode'].nunique()}; building classes: {fit['bldgclass'].nunique()}",
+          f"- skew: `lotarea` {fit['lotarea'].skew():.1f}, `bldgarea` {fit['bldgarea'].skew():.1f}",
+          f"- zeros: `yearbuilt` {(fit['yearbuilt'] == 0).sum()}, `bldgarea` {(fit['bldgarea'] == 0).sum()}, "
+          f"`unitsres` {(fit['unitsres'] == 0).sum()}; blank `numfloors`: {fit['numfloors'].isna().sum()}", ""]
+
     L += ["## Prices (development training rows)", "",
           f"- sale price: min ${dev['price'].min():,.0f}, median ${dev['price'].median():,.0f}, "
           f"99th pct ${dev['price'].quantile(.99):,.0f}, max ${dev['price'].max():,.0f}",

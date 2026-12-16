@@ -35,24 +35,31 @@ Label: price > median of eligible sales in the same PLUTO ZIP, 12 months up to t
 | 2025-11 | 615 | 50.2% |
 | 2025-12 | 769 | 53.4% |
 
-## PLUTO 24v2 columns on training rows
+## PLUTO 24v2 columns on development rows
 
 | Column | Missing | Zero | Min | Median | Max | Skew |
 |---|---|---|---|---|---|---|
-| `lotarea` | 0 | 0 | 305 | 2860 | 1.22534e+07 | 14.6 |
-| `bldgarea` | 0 | 33 | 0 | 1600 | 1.6e+06 | 14.5 |
-| `resarea` | 55 | 2 | 0 | 1501 | 1.6e+06 | 14.4 |
-| `unitsres` | 0 | 34 | 0 | 1 | 1887 | 14.5 |
-| `unitstotal` | 0 | 33 | 0 | 1 | 1906 | 14.5 |
-| `numfloors` | 40 | 0 | 1 | 2 | 4 | -0.2 |
-| `numbldgs` | 0 | 43 | 0 | 1 | 1861 | 14.5 |
-| `yearbuilt` | 0 | 35 | 0 | 1935 | 2023 | -14.2 |
-| `builtfar` | 0 | 33 | 0 | 0.56 | 7.86 | 2.7 |
-| `lotfront` | 0 | 5 | 0 | 29.5 | 6348 | 16.1 |
-| `lotdepth` | 0 | 6 | 0 | 100 | 2530.83 | 18.5 |
+| `lotarea` | 0 | 0 | 699 | 2837 | 1.22534e+07 | 13.5 |
+| `bldgarea` | 0 | 17 | 0 | 1600 | 1.6e+06 | 13.4 |
+| `resarea` | 30 | 0 | 300 | 1501.5 | 1.6e+06 | 13.4 |
+| `unitsres` | 0 | 17 | 0 | 1 | 1887 | 13.4 |
+| `unitstotal` | 0 | 17 | 0 | 1 | 1906 | 13.4 |
+| `numfloors` | 20 | 0 | 1 | 2 | 4 | -0.2 |
+| `numbldgs` | 0 | 24 | 0 | 1 | 1861 | 13.4 |
+| `yearbuilt` | 0 | 17 | 0 | 1935 | 2023 | -14.1 |
+| `builtfar` | 0 | 17 | 0 | 0.56 | 3.74 | 1.9 |
+| `lotfront` | 0 | 3 | 0 | 29 | 6348 | 15.5 |
+| `lotdepth` | 0 | 3 | 0 | 100 | 2530.83 | 17.1 |
 
-`bldgclass`: 23 values; top: A1 2158, A5 1143, B3 872, A2 851, B2 847, B1 671
+`bldgclass`: 18 values; top: A1 1009, A5 543, B3 409, B2 406, A2 394, B1 328
 `zipcode`: 59 values
+
+## Rows the models train on (development, without shared mega-lots)
+
+- rows: 3,723 (27 on shared mega-lots dropped)
+- ZIPs: 58; building classes: 17
+- skew: `lotarea` 2.9, `bldgarea` 1.5
+- zeros: `yearbuilt` 17, `bldgarea` 17, `unitsres` 17; blank `numfloors`: 20
 
 ## Prices (development training rows)
 

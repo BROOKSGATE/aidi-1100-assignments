@@ -6,7 +6,8 @@ later project.
 ## The loop
 
 ```
-1. Plan     agent: what it will do, 5–7 lines, tied to the brief
+1. Plan     agent: what it will do, 5–7 lines, tied to the brief. For a
+            medium or hard task, the plan is a `manage` card
 2. Approve  you: "approved", or change it
 3. Do       agent: one step only
 4. Check    agent: the stage's "Done when" items for this step, with evidence
@@ -30,6 +31,7 @@ stage's "When a result looks wrong" list before moving on.
 | A term and its meaning | `harness/GLOSSARY.md` |
 | A hard-to-reverse choice | `harness/decisions/` |
 | Data checks (tables, screenshots) | `project/A3/evidence/` |
+| Experiment configs, scores, holdout log (A4) | `project/A4/experiments/` |
 
 One home per fact. Other files link to it.
 

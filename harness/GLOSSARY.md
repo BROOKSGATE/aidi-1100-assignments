@@ -85,8 +85,30 @@ One step of cross-validation in the **development period**: train on every month
 _Avoid_: random fold, split
 
 **Holdout**:
-**Eligible sales** dated July–December 2025, used once for the final evaluation.
+**Eligible sales** dated July–December 2025, used once for the final evaluation. The lectures call this "out of sample" (OOS).
 _Avoid_: test set, validation set
+
+## Experiments
+
+**Experiment**:
+One **dataset version** plus one model and its settings, scored on every **monthly fold**.
+_Avoid_: run, trial (one try inside a tuning search)
+
+**Experiment config**:
+The file that lists everything needed to repeat an **experiment**.
+_Avoid_: manifest, settings file
+
+**Dataset version**:
+The raw files, row filters and features an **experiment** trains on; changing any of them makes a new one.
+_Avoid_: dataset (when the version matters)
+
+**Calibration**:
+How well probabilities match what happens: of homes given about 70%, about 70% should sell above. Measured with the **Brier score**.
+_Avoid_: accuracy, confidence
+
+**Brier score**:
+The average squared gap between the predicted probability and the real 0 or 1; lower is better. Reported next to ROC AUC, not used to pick the winner.
+_Avoid_: error, loss
 
 ## Serving
 

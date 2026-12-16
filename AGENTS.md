@@ -22,8 +22,10 @@ comes whether the home will sell above the **comparison median** of its ZIP
 
 3. Work in the loop in [`harness/workflow.md`](harness/workflow.md): plan →
    approve → do → check → record → explain.
-4. Use the terms in [`harness/GLOSSARY.md`](harness/GLOSSARY.md) exactly.
-5. Write in the [voice](harness/voice.md): answer first, jot notes.
+4. Before any model run, read [`harness/experiments.md`](harness/experiments.md):
+   configs, results, the winner rule and the holdout lock.
+5. Use the terms in [`harness/GLOSSARY.md`](harness/GLOSSARY.md) exactly.
+6. Write in the [voice](harness/voice.md): answer first, jot notes.
 
 A question or a read needs no stage.
 
@@ -33,6 +35,8 @@ A question or a read needs no stage.
   nothing extra unless it earns marks.
 - **Holdout used once.** Jul–Dec 2025 is opened once, for the final A4
   evaluation. Never for tuning, feature choice or exploration.
+  In A5, its sales may also serve as past comparison sales for a later date
+  (see the A5 stage).
 - **No future information.** Every feature and label uses only what was known
   the day before the sale date.
 - **Same feature code for training and serving.** A4 and A5 build features
@@ -68,7 +72,7 @@ A question or a read needs no stage.
 
 | Folder | Holds |
 |---|---|
-| `harness/` | How the agent works: stages, skills, glossary, decisions, voice |
+| `harness/` | How the agent works: stages, experiment rules, skills, glossary, decisions, voice |
 | `project/` | What the agent produces: `PROJECT.md`, A3–A5 work, data |
 | `.claude/skills/` | Pointers so Claude Code finds the skills in `harness/skills/` |
 
@@ -78,12 +82,13 @@ A question or a read needs no stage.
 |---|---|
 | `/grill-with-docs` | Interview me about a plan; updates the glossary and decisions as we go (A3 Part 2) |
 | `/in-your-own-words` | Restate my goal before building anything |
+| `/manage` | Set the limits before a change to more than one file, or when a fix fails |
 | `/decision-ladder` | Lay out one decision in 12 short parts (A3 Part 3) |
 | `/ketchup` | Catch me up after a break |
 | `/bro` | Redo the last reply in plain words |
 | `/handoff` | Leave a pointer note for a fresh session |
 | `tdd` | Test-first code in A4 and A5 |
 
-Used by the agent itself: `human-call` (act, investigate or ask),
+Used by the agent itself: `manage` (also a command), `human-call` (act, investigate or ask),
 `grilling` and `domain-modeling` (run by `grill-with-docs`).
 Sources and licences: [`harness/skills/CREDITS.md`](harness/skills/CREDITS.md).

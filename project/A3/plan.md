@@ -20,7 +20,7 @@ Every requirement in the [brief](brief.md), in working order. Status: ⬜ to do,
 | 1.2 | Draft the harness | Agent | `harness/`, `AGENTS.md` | ✅ |
 | 1.3 | Steer the draft (incl. working style) | You, grilling rounds | `A3.md` › How I steered | ✅ |
 | 1.4 | Local commit of the harness (push comes at F.2) | Agent, after you say so | git (local) | ✅ 2026-12-14, with Parts 2–3 |
-| 1.5 | Walk test: fresh session, "what do I do for A3?" | You start it; agent records | `A3.md` › Walk test, `evidence/walk-test-1.md` | ✅ test 1 + test 2 (`evidence/walk-test-2.md`) |
+| 1.5 | Walk test: fresh session, "what do I do for A3?" | You start it; agent records | `A3.md` › Walk test, `evidence/walk-test-1.md` | ✅ tests 1–3 (latest: `evidence/walk-test-3.md`) |
 | 1.6 | Fix one thing from the walk test, commit | Agent | `PROJECT.md`, `workflow.md` | ✅ committed |
 | 1.7 | Write took / left out | Agent drafts, you trim | `A3.md` Part 1 | ✅ drafted; you read and own it |
 | 2.1 | User and their decision; class, probability or both | `/grill-with-docs` | `A3.md` Part 2 | ✅ |
@@ -42,5 +42,6 @@ Every requirement in the [brief](brief.md), in working order. Status: ⬜ to do,
 | 4.1 | ≥5 features: source + how built from address + date | Agent proposes, you choose | `A3.md` Part 4 | ✅ 8 features |
 | 4.2 | One tempting sales column left out, and why | 〃 | `A3.md` Part 4 | ✅ `BUILDING CLASS AT PRESENT` |
 | F.1 | Final check: jot notes, ≤4 per decision, no padding | Agent + stage "Done when" | `A3.md` | ✅ 2026-12-15 |
+| F.3 | Experiment rules for A4; A3 counts from January–June only | Agent | `harness/experiments.md`, decision 0004, `A3.md` Part 3 | 🟡 done 2026-12-15; walk test 3 ✅; commit and push left |
 | F.2 | Push to public repo `aidi-1100-assignments`, walk test 2, submit link | Agent pushes after you say so; you submit | GitHub, course site | 🟡 pushed; walk test 2 ✅; submit left |
 | R.1 | Recording ≤10 min, screen + voice + face | You, from `recording-notes.md` | video | ⬜ |
