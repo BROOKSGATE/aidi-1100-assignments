@@ -27,12 +27,12 @@ Every requirement in the [brief](brief.md), in working order. Status: ⬜ to do,
 | 3.3 | Runs 1–4, one at a time, expectation written first | Agent, you agree each expectation | 3.2 | `experiments/` | ✅ run 1: 0.777, run 2: 0.775; run 1 represents logistic regression; run 3: 0.776, run 4: 0.776; run 3 represents CatBoost |
 | 3.4 | Choose the model with decision 0004; freeze its config | Agent shows, you decide | 3.3 | `experiments/final.yaml` | ✅ 2026-12-15, logistic regression (run 1) |
 | 3.5 | Score July–December once: chosen model and benchmark | Agent, after you say "approved" | 3.4 | `experiments/holdout.md` | ✅ 2026-12-15, ROC AUC 0.794 (benchmark 0.763) |
-| 4.1 | Results table: config name, ROC AUC, one line each | Agent drafts, you trim | 3.5 | `A4.md` Part 4 | ⬜ |
-| 4.2 | Each comparison: expected, happened, why | 〃 | 3.5 | 〃 | ⬜ |
-| 4.3 | Chosen model: why, and its holdout score | 〃 | 3.5 | 〃 | ⬜ |
-| 4.4 | Explainability: coefficients or SHAP; does it make sense for a Queens home? | 〃 | 3.4 | 〃 | ⬜ |
-| 4.5 | Splits: class share and PSI on 2–3 key features; what it means for A5 | 〃 | 2.4 | 〃 | ⬜ |
-| 4.6 | What changed from A3, and why | 〃 | 3.5 | 〃 | ⬜ |
+| 4.1 | Results table: config name, ROC AUC, one line each | Agent drafts, you trim | 3.5 | `A4.md` Part 4 | 🟡 drafted, you trim |
+| 4.2 | Each comparison: expected, happened, why | 〃 | 3.5 | 〃 | 🟡 drafted, you trim |
+| 4.3 | Chosen model: why, and its holdout score | 〃 | 3.5 | 〃 | 🟡 drafted, you trim |
+| 4.4 | Explainability: coefficients or SHAP; does it make sense for a Queens home? | 〃 | 3.4 | 〃 | 🟡 drafted, you trim |
+| 4.5 | Splits: class share and PSI on 2–3 key features; what it means for A5 | 〃 | 2.4 | 〃 | 🟡 drafted, you trim |
+| 4.6 | What changed from A3, and why | 〃 | 3.5 | 〃 | 🟡 drafted, you trim |
 | 5.1 | Trained model + metadata: version, training dates, PLUTO version, feature order, 0.5 cut-off | Agent | 3.5 | `model/` | ✅ 2026-12-15 |
 | 5.2 | Feature module imports on its own | Agent | 2.2 | test | ✅ 2026-12-15 |
 | 5.3 | One saved example: raw inputs, features, prediction | Agent | 5.1 | `model/` | ✅ 2026-12-15 |

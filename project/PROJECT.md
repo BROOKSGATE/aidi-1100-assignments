@@ -6,14 +6,14 @@ The one place that says where the work is. Update it when a step is approved.
 
 - **Assignment:** A4
 - **Stage file:** [`harness/stages/A4-build-validate.md`](../harness/stages/A4-build-validate.md)
-- **Current step:** 8 · A5 hand-off saved in [`A4/model/`](A4/model/): model, metadata and one worked example. It loads with only `features.py` beside it and gives the same predictions as the holdout run. Holdout scored once, 2026-12-15: logistic regression 0.794, size-rule benchmark 0.763 ([`A4/experiments/holdout.md`](A4/experiments/holdout.md)); no retuning, no switching model
-- **Next:** step 9 · write up `A4.md` Part 4
+- **Current step:** 9 · [`A4.md`](A4/A4.md) Part 4 drafted 2026-12-15; waiting for the human to trim and approve it. Logistic regression won and scored 0.794 on the holdout, size-rule benchmark 0.763 ([`A4/experiments/holdout.md`](A4/experiments/holdout.md)); no retuning, no switching model
+- **Next:** final check against the brief, a walk test, then push (ask first) and the recording
 - **Checklist:** [`A4/plan.md`](A4/plan.md)
 
 | Assignment | State |
 |---|---|
 | A3 | Written and pushed ([`A3/plan.md`](A3/plan.md)). Recording and submission are the human's; not confirmed here yet |
-| A4 | In progress: experiments, holdout and A5 hand-off done; write-up left |
+| A4 | In progress: experiments, holdout and A5 hand-off done; write-up drafted |
 | A5 | Not started (brief released; save it when A5 starts) |
 
 ## Settled in chat

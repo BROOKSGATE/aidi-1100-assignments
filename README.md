@@ -6,7 +6,7 @@ One project across three assignments: predict whether a Queens home sale will be
 | Assignment | What | Folder | Status |
 |---|---|---|---|
 | A3 | Harness, framing, research decisions, features (no model code) | [`project/A3/`](project/A3/) | In progress |
-| A4 | Training data pipeline, train and compare models | [`project/A4/`](project/A4/) | Not started |
+| A4 | Training data pipeline, train and compare models | [`project/A4/`](project/A4/) | In progress |
 | A5 | Serve the model with FastAPI + prediction-time pipelines | [`project/A5/`](project/A5/) | Not started |
 
 Assignment brief: [`project/A3/brief.md`](project/A3/brief.md) (copy of <https://github.com/bipin-a/aidi-1100-2026/blob/main/Assignments/Assignment3.md>)
@@ -28,7 +28,7 @@ harness/                 how the agent works
 project/                 what the agent produces
   PROJECT.md             where the work is now
   A3/                    A3.md, brief.md, evidence/ (EDA screenshots, counts)
-  A4/                    training pipeline and experiments (later)
+  A4/                    A4.md, pipeline, experiments, saved model
   A5/                    serving app (later)
   data/raw/              downloaded source files (not committed)
   data/processed/        built tables (not committed)
