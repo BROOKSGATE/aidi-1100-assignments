@@ -6,14 +6,14 @@ The one place that says where the work is. Update it when a step is approved.
 
 - **Assignment:** A4
 - **Stage file:** [`harness/stages/A4-build-validate.md`](../harness/stages/A4-build-validate.md)
-- **Current step:** 6 · All 4 comparisons done 2026-12-15. Mean ROC AUC on the 5 folds: run 0 (size-rule benchmark) 0.748, run 1 (logistic regression) 0.777, run 2 (no logs) 0.775, run 3 (CatBoost) 0.776, run 4 (CatBoost + floor area) 0.776 ([`A4/experiments/results.csv`](A4/experiments/results.csv)). The human chose run 1, logistic regression; settings frozen in [`A4/experiments/final.yaml`](A4/experiments/final.yaml)
-- **Next:** step 7 · get "approved", then score the holdout once with `A4/score_holdout.py --open-holdout`. Practised on June only so far
+- **Current step:** 7 · Holdout scored once, 2026-12-15: logistic regression 0.794, size-rule benchmark 0.763 ([`A4/experiments/holdout.md`](A4/experiments/holdout.md)). It's closed for good: no retuning, no switching model
+- **Next:** step 8 · save the A5 hand-off (model, metadata, one worked example), then step 9 · write up `A4.md` Part 4
 - **Checklist:** [`A4/plan.md`](A4/plan.md)
 
 | Assignment | State |
 |---|---|
 | A3 | Written and pushed ([`A3/plan.md`](A3/plan.md)). Recording and submission are the human's; not confirmed here yet |
-| A4 | In progress: data pipeline done, experiments next |
+| A4 | In progress: experiments and holdout done; A5 hand-off and write-up left |
 | A5 | Not started (brief released; save it when A5 starts) |
 
 ## Settled in chat
