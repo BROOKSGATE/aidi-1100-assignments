@@ -1,0 +1,10 @@
+{
+ "settings": {
+  "iterations": 313,
+  "learning_rate": 0.022438850601879466,
+  "depth": 3,
+  "l2_leaf_reg": 1.0578237701278463
+ },
+ "tries": 30,
+ "shuffled_label_roc_auc": 0.4872
+}
