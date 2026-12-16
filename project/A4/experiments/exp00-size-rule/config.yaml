@@ -1,0 +1,13 @@
+name: exp00-size-rule
+parent: none
+change: "Starting point: no machine learning"
+expectation: "ROC AUC about 0.60 to 0.70, because bigger homes usually sell for more, but size says nothing about condition or the exact street. Written 2026-12-15, before the run."
+
+dataset_version: v1-no-megalots   # January-June 2025, without shared mega-lots
+table_sha256: cb581fbe00c6dfb2c297f7e950b7437bf203c5e1a609a5f8f786a1189ca534a5
+test_months: [2, 3, 4, 5, 6]      # each fold trains on every earlier month of 2025
+
+features: [size_vs_comparison]
+model: size_rule
+settings:
+  missing_ratio: 1.0              # no floor area in PLUTO: treat as average size
