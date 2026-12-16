@@ -1,0 +1,6 @@
+# The chosen model, frozen before the holdout was opened. Chosen 2026-12-15 with decision 0004.
+experiment: exp01-logistic
+tuned:                        # copied from exp01-logistic/best.json
+  C: 0.03151805816722703
+  l1_ratio: 0
+expectation: "ROC AUC about 0.77, and about 0.02 above the size rule. Written 2026-12-15, before the holdout was opened."
