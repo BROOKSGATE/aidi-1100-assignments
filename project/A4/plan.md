@@ -24,7 +24,7 @@ Every requirement in the [brief](brief.md), in working order. Status: ⬜ to do,
 | 2.4 | Match the reference counts; list prices recorded on several lots | Agent | 2.3 | `evidence/table_check.md` | ✅ all match |
 | 3.1 | Config-driven runner: YAML in, results saved next to it | Agent | 2.4 | `experiments/` | ✅ 2026-12-15 |
 | 3.2 | Run 0: size-rule benchmark | Agent | 3.1 | `experiments/` | ✅ mean ROC AUC 0.748 |
-| 3.3 | Runs 1–4, one at a time, expectation written first | Agent, you agree each expectation | 3.2 | `experiments/` | 🟡 run 1 done: 0.777 |
+| 3.3 | Runs 1–4, one at a time, expectation written first | Agent, you agree each expectation | 3.2 | `experiments/` | 🟡 run 1: 0.777, run 2: 0.775; run 1 represents logistic regression |
 | 3.4 | Choose the model with decision 0004; freeze its config | Agent shows, you decide | 3.3 | `A4.md` Part 4 | ⬜ |
 | 3.5 | Score July–December once: chosen model and benchmark | Agent, after you say "approved" | 3.4 | `experiments/holdout.md` | ⬜ |
 | 4.1 | Results table: config name, ROC AUC, one line each | Agent drafts, you trim | 3.5 | `A4.md` Part 4 | ⬜ |

@@ -1,0 +1,8 @@
+{
+ "settings": {
+  "C": 0.03151805816722703,
+  "l1_ratio": 0
+ },
+ "tries": 30,
+ "shuffled_label_roc_auc": 0.4842
+}
