@@ -6,8 +6,8 @@ The one place that says where the work is. Update it when a step is approved.
 
 - **Assignment:** A4
 - **Stage file:** [`harness/stages/A4-build-validate.md`](../harness/stages/A4-build-validate.md)
-- **Current step:** 4 · Data pipeline built 2026-12-15: one command, every reference count matches ([`A4/evidence/table_check.md`](A4/evidence/table_check.md))
-- **Next:** step 5 · the experiment runner (`run_experiment.py`), then run 0, the size-rule benchmark
+- **Current step:** 5 · Experiments. Runner built and run 0 (size-rule benchmark) done 2026-12-15: mean ROC AUC 0.748 ([`A4/experiments/results.csv`](A4/experiments/results.csv))
+- **Next:** run 1, logistic regression against the benchmark. Write the expectation first
 - **Checklist:** [`A4/plan.md`](A4/plan.md)
 
 | Assignment | State |

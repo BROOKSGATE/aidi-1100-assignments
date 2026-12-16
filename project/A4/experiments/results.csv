@@ -1,0 +1,2 @@
+experiment,parent,change,mean_roc_auc,lowest_fold,highest_fold,mean_top_20_share_of_1s,git_commit,verdict
+exp00-size-rule,none,Starting point: no machine learning,0.7484,0.7273,0.7666,0.8327,79d3f8c,"Better than expected (0.60-0.70): size is compared within the ZIP, and so is the label. Models need a mean of at least 0.768 to be worth using"
