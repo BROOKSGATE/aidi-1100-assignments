@@ -6,8 +6,8 @@ The one place that says where the work is. Update it when a step is approved.
 
 - **Assignment:** A4
 - **Stage file:** [`harness/stages/A4-build-validate.md`](../harness/stages/A4-build-validate.md)
-- **Current step:** 5 · Experiments. Mean ROC AUC on the 5 folds: run 0 (size-rule benchmark) 0.748, run 1 (logistic regression) 0.777, run 2 (no logs) 0.775. Run 1 represents logistic regression ([`A4/experiments/results.csv`](A4/experiments/results.csv))
-- **Next:** run 3, CatBoost with run 1's features. Write the expectation first
+- **Current step:** 5 · Experiments. Mean ROC AUC on the 5 folds: run 0 (size-rule benchmark) 0.748, run 1 (logistic regression) 0.777, run 2 (no logs) 0.775, run 3 (CatBoost) 0.776. Run 1 represents logistic regression and is ahead under decision 0004 ([`A4/experiments/results.csv`](A4/experiments/results.csv))
+- **Next:** run 4, run 3 plus floor area. Write the expectation first. Then choose the model
 - **Checklist:** [`A4/plan.md`](A4/plan.md)
 
 | Assignment | State |

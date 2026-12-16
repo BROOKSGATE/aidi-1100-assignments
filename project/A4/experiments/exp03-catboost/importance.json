@@ -1,0 +1,20 @@
+{
+ "mean_abs_shap": {
+  "size_vs_comparison": 0.5817,
+  "bldgclass": 0.3357,
+  "lotarea": 0.3269,
+  "zipcode": 0.0873,
+  "age_at_sale": 0.0642,
+  "numfloors": 0.041,
+  "area_per_unit": 0.0208
+ },
+ "catboost_importance": {
+  "size_vs_comparison": 37.379,
+  "bldgclass": 19.1268,
+  "lotarea": 17.6374,
+  "zipcode": 10.5515,
+  "age_at_sale": 6.7498,
+  "numfloors": 4.3555,
+  "area_per_unit": 4.2001
+ }
+}
