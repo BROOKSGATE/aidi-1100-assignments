@@ -19,3 +19,14 @@ venv/
 # Secrets
 .env
 .claude/settings.local.json
+
+# Recording and speaking notes: kept on this Mac only
+recording-notes.md
+*.mp4
+*.mov
+*.m4v
+*.webm
+*.mkv
+*.mp3
+*.m4a
+*.wav

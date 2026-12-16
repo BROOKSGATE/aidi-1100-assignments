@@ -42,6 +42,6 @@ Every requirement in the [brief](brief.md), in working order. Status: ⬜ to do,
 | 4.1 | ≥5 features: source + how built from address + date | Agent proposes, you choose | `A3.md` Part 4 | ✅ 8 features |
 | 4.2 | One tempting sales column left out, and why | 〃 | `A3.md` Part 4 | ✅ `BUILDING CLASS AT PRESENT` |
 | F.1 | Final check: jot notes, ≤4 per decision, no padding | Agent + stage "Done when" | `A3.md` | ✅ 2026-12-15 |
-| F.3 | Experiment rules for A4; A3 counts from January–June only | Agent | `harness/experiments.md`, decision 0004, `A3.md` Part 3 | 🟡 done 2026-12-15; walk test 3 ✅; commit and push left |
+| F.3 | Experiment rules for A4; A3 counts from January–June only | Agent | `harness/experiments.md`, decision 0004, `A3.md` Part 3 | ✅ 2026-12-15; walk test 3 passed (`evidence/walk-test-3.md`); pushed in d5ba161 |
 | F.2 | Push to public repo `aidi-1100-assignments`, walk test 2, submit link | Agent pushes after you say so; you submit | GitHub, course site | 🟡 pushed; walk test 2 ✅; submit left |
 | R.1 | Recording ≤10 min, screen + voice + face | You, from `recording-notes.md` | video | ⬜ |
