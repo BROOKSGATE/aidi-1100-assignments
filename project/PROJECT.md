@@ -6,8 +6,8 @@ The one place that says where the work is. Update it when a step is approved.
 
 - **Assignment:** A4
 - **Stage file:** [`harness/stages/A4-build-validate.md`](../harness/stages/A4-build-validate.md)
-- **Current step:** 5 · Experiments. Runner built and run 0 (size-rule benchmark) done 2026-12-15: mean ROC AUC 0.748 ([`A4/experiments/results.csv`](A4/experiments/results.csv))
-- **Next:** run 1, logistic regression against the benchmark. Write the expectation first
+- **Current step:** 5 · Experiments. Run 0 (size-rule benchmark) 0.748, run 1 (logistic regression) 0.777, mean ROC AUC on the 5 folds ([`A4/experiments/results.csv`](A4/experiments/results.csv))
+- **Next:** run 2, run 1 without logs. Write the expectation first
 - **Checklist:** [`A4/plan.md`](A4/plan.md)
 
 | Assignment | State |
@@ -21,7 +21,7 @@ The one place that says where the work is. Update it when a step is approved.
 Decisions the human made in chat that no other file owns yet.
 
 - **Git author** (2026-12-14): Alexander King, `112135162+BROOKSGATE@users.noreply.github.com`, set for this repo only.
-- **Commits** (2026-12-14): local commits only, one at the end of each part (harness, Part 2, Part 3, Part 4) as a backup. Ask before each commit. Nothing is pushed until A3 is finished.
+- **Commits** (2026-12-15): after each A4 experiment, two local commits without asking: the code and config first, then the results from a rerun on that commit. Ask before any other commit, and before every push.
 - **GitHub repo** (2026-12-14; done 2026-12-15, https://github.com/BROOKSGATE/aidi-1100-assignments): when A3 is finished, create a public repo `aidi-1100-assignments` on the human's GitHub account with `gh repo create` and push, after asking. Then run walk test 2 on the committed harness. Data stays out (`.gitignore`).
 - **`manage` skill on trial** (2026-12-15): keep it, and judge it again after the first hard task in A4. No more new skills before A3 is submitted.
 - **Yes/no cut-off** (2026-12-15): the class is `1` when the probability is 0.5 or more, and the probability is always shown, so the analyst can still pick their own cut-off. Why: the classes are nearly even (54.1% `1`s, January–June) and neither mistake has a known higher cost. Now in `A3.md` Part 3.8.
