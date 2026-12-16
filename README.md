@@ -5,11 +5,11 @@ One project across three assignments: predict whether a Queens home sale will be
 
 | Assignment | What | Folder | Status |
 |---|---|---|---|
-| A3 | Harness, framing, research decisions, features (no model code) | [`project/A3/`](project/A3/) | In progress |
+| A3 | Harness, framing, research decisions, features (no model code) | [`project/A3/`](project/A3/) | Submitted |
 | A4 | Training data pipeline, train and compare models | [`project/A4/`](project/A4/) | In progress |
 | A5 | Serve the model with FastAPI + prediction-time pipelines | [`project/A5/`](project/A5/) | Not started |
 
-Assignment brief: [`project/A3/brief.md`](project/A3/brief.md) (copy of <https://github.com/bipin-a/aidi-1100-2026/blob/main/Assignments/Assignment3.md>)
+Briefs: [A3](project/A3/brief.md), [A4](project/A4/brief.md). A4 results: [`project/A4/A4.md`](project/A4/A4.md)
 
 ## Layout
 
@@ -34,10 +34,29 @@ project/                 what the agent produces
   data/processed/        built tables (not committed)
 ```
 
+## Run A4
+
+From the repo root, with Python 3.14 and the three data files below in place:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python project/A4/build_table.py          # raw files -> labelled table, checks the counts
+.venv/bin/python -m pytest project/A4/tests         # features, labels, saved model
+.venv/bin/python project/A4/run_experiment.py project/A4/experiments/exp01-logistic/config.yaml
+```
+
+Any other run: swap in its `config.yaml`. The holdout was scored once, so
+`score_holdout.py --open-holdout` refuses to run again.
+
 ## Data sources (A3 supported track)
 
 - 2024 Queens sales workbook — NYC Department of Finance rolling sales
 - 2025 Queens sales workbook — NYC Department of Finance rolling sales
 - PLUTO 24v2 (CSV) — NYC Department of City Planning
 
-Download into `project/data/raw/`. Large files stay out of git.
+Links are in the [A3 brief](project/A3/brief.md). Large files stay out of git. Put them here:
+
+- `project/data/raw/2024_queens.xlsx`
+- `project/data/raw/2025_queens.xlsx`
+- `project/data/raw/pluto/pluto_24v2.csv` (unzipped)

@@ -31,6 +31,6 @@ Trained on 3,723 homes, January–June 2025. Model chosen before this run: `exp0
 ## Reading it
 
 - Expected about 0.77 and +0.02 over the size rule; got 0.794 and +0.031, ahead in all 6 months
-- Why higher: these months were easier to rank for both. The benchmark learns nothing, yet it also rose by 0.015 (0.748 on the folds to 0.763 here). The model's lead barely moved (+0.028 to +0.031)
+- Why higher: these months were easier to rank for both. The benchmark learns nothing, yet it also rose by 0.015 (0.748 on the folds to 0.763 here). The model's lead barely moved (+0.028 to +0.031). It also trained on more homes (3,723) than in any fold, which may have helped a little
 - Checked from the saved scores, without scoring again: ROC AUC counted pair by pair is the same 0.794; shuffled labels give 0.501; resampling the homes 2,000 times puts 95% of the model's scores between 0.781 and 0.808, and of its lead between 0.023 and 0.039
 - Nothing was changed after this score

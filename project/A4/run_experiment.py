@@ -57,6 +57,9 @@ def score_fold(test_month, train, test, scores) -> dict:
 
 def code_version(config_path: Path) -> str:
     """The git commit, marked when the code or config has changes not in it."""
+    if not (ROOT / ".git").exists():  # e.g. downloaded from GitHub as a ZIP
+        return "no-git+uncommitted"
+
     def git(*args):
         return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
 

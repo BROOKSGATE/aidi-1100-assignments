@@ -6,14 +6,14 @@ The one place that says where the work is. Update it when a step is approved.
 
 - **Assignment:** A4
 - **Stage file:** [`harness/stages/A4-build-validate.md`](../harness/stages/A4-build-validate.md)
-- **Current step:** 9 · [`A4.md`](A4/A4.md) Part 4 drafted 2026-12-15; waiting for the human to trim and approve it. Logistic regression won and scored 0.794 on the holdout, size-rule benchmark 0.763 ([`A4/experiments/holdout.md`](A4/experiments/holdout.md)); no retuning, no switching model
-- **Next:** final check against the brief, a walk test, then push (ask first) and the recording
+- **Current step:** final check done ([`A4/evidence/final_check.md`](A4/evidence/final_check.md)). [`A4.md`](A4/A4.md) is written, and A4 is on GitHub. Logistic regression won and scored 0.794 on the holdout, size-rule benchmark 0.763 ([`A4/experiments/holdout.md`](A4/experiments/holdout.md)); no retuning, no switching model
+- **Next:** the human records the video and submits A4. Then start A5
 - **Checklist:** [`A4/plan.md`](A4/plan.md)
 
 | Assignment | State |
 |---|---|
-| A3 | Written and pushed ([`A3/plan.md`](A3/plan.md)). Recording and submission are the human's; not confirmed here yet |
-| A4 | In progress: experiments, holdout and A5 hand-off done; write-up drafted |
+| A3 | Submitted, confirmed by the human 2026-12-15 ([`A3/plan.md`](A3/plan.md)) |
+| A4 | In progress: experiments, holdout and A5 hand-off and write-up done; recording and submission left |
 | A5 | Not started (brief released; save it when A5 starts) |
 
 ## Settled in chat
@@ -29,8 +29,7 @@ Decisions the human made in chat that no other file owns yet.
 
 ## Open questions
 
-- When are A3 and A4 due? No file has the dates; the human checks the course site.
-- Has A3 been recorded and submitted?
+- When is A4 due? No file has the date; the human checks the course site.
 
 ## Lessons
 
