@@ -1,0 +1,5 @@
+borough,block,lot,address,zipcode,bldgclass,bldgarea,lotarea,numfloors,yearbuilt,unitsres,numbldgs
+QN,99001,1,1 TEST LANE,1143,A1,1200,2000,2,1950,1,1
+QN,99001,2,2 TEST LANE,11434,A1,1200,-500,2,1950,1,1
+QN,0,3,3 TEST LANE,11434,A1,1200,2000,2,1950,1,1
+QN,99001,4,4 TEST LANE,11434,A1,1200,2000,2,2090,1,1

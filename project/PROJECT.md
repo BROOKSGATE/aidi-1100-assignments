@@ -6,8 +6,8 @@ The one place that says where the work is. Update it when a step is approved.
 
 - **Assignment:** A5
 - **Stage file:** [`harness/stages/A5-release.md`](../harness/stages/A5-release.md)
-- **Current step:** 2 approved (Part 1 spec, [`A5/A5.md`](A5/A5.md)); next is step 3, the import
-- **Next:** the human approves the step 3 plan
+- **Current step:** 3, the import: built and checked ([`A5/import_data.py`](A5/import_data.py), `A5.md` Part 2)
+- **Next:** the human reviews step 3, then step 4, address → lot → features → prediction
 - **Checklist:** the stage file's "Done when"
 
 | Assignment | State |
