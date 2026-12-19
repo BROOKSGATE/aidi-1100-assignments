@@ -141,3 +141,32 @@ def test_parity_100_random_training_homes_have_identical_features():
                     assert abs(got - want) < 1e-9, (bbl, name, got, want)
     finally:
         con.close()
+
+
+@pytest.mark.skipif(not TRAINING.exists(), reason="A4 training table is missing")
+def test_predict_answers_150_real_homes_without_crashing():
+    """Every reason must be worded for any home, not only Brocher Road's (a ZIP once crashed it)."""
+    table = pd.read_csv(TRAINING).sample(150, random_state=1)
+    con = sqlite3.connect(f"file:{predict.DB}?mode=ro", uri=True)
+    answered = 0
+    try:
+        for _, row in table.iterrows():
+            bbl = f"4{int(row['block']):05d}{int(row['lot']):04d}"
+            address, zipcode = con.execute("SELECT address, zipcode FROM lots WHERE bbl = ?", (bbl,)).fetchone()
+            try:
+                answer = predict.predict(f"{address}, Queens, NY {zipcode}", "2025-09-15")
+            except PredictError:
+                continue  # a clear refusal (e.g. an ambiguous address) is fine; a crash is not
+            assert len(answer["top_reasons"]) == 3
+            answered += 1
+    finally:
+        con.close()
+    assert answered >= 120
+
+
+def test_a_zip_with_too_few_past_sales_is_refused():
+    """Training needed 20 comparison sales for a label; serving won't guess with fewer."""
+    e = error_of("266-03 Union Turnpike, Queens, NY 11040")
+    assert (e.status, e.code) == (422, "too_few_comparison_sales")
+    assert e.message == ("ZIP 11040 has 18 eligible sales in the 12 months before 2025-09-15; "
+                         "the model needs at least 20 to know the typical price.")

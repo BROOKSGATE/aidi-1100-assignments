@@ -17,7 +17,7 @@ comes whether the home will sell above the **comparison median** of its ZIP
    |---|---|---|
    | A3 · research and design (no model code) | [`harness/stages/A3-understand-design.md`](harness/stages/A3-understand-design.md) | [`project/A3/brief.md`](project/A3/brief.md) |
    | A4 · data pipeline, train, compare | [`harness/stages/A4-build-validate.md`](harness/stages/A4-build-validate.md) | [`project/A4/brief.md`](project/A4/brief.md) |
-   | A5 · serve with FastAPI, monitor drift | [`harness/stages/A5-release.md`](harness/stages/A5-release.md) | released; save it when A5 starts |
+   | A5 · serve with FastAPI, Docker, import | [`harness/stages/A5-release.md`](harness/stages/A5-release.md) | [`project/A5/brief.md`](project/A5/brief.md) |
    | After each assignment | [`harness/stages/learn.md`](harness/stages/learn.md) | — |
 
 3. Work in the loop in [`harness/workflow.md`](harness/workflow.md): plan →

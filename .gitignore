@@ -21,7 +21,9 @@ venv/
 .claude/settings.local.json
 
 # Recording and speaking notes: kept on this Mac only
-recording-notes.md
+recording-notes*
+speaking-notes*
+*.docx
 *.mp4
 *.mov
 *.m4v

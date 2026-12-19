@@ -24,6 +24,7 @@ from import_data import address_key  # noqa: E402  the same cleaning the import 
 
 FIRST_DATE, LAST_DATE = "2025-01-02", "2026-01-01"  # a full 12 months of past sales in the data
 HOME_CLASSES = ("A", "B", "C", "S")                  # 99.5% of the training homes
+MIN_COMPARISON_SALES = 20                            # as in A4: fewer, and no label was made
 ADDRESS = re.compile(r"^\s*(?P<street>[^,]+?)\s*,\s*QUEENS\s*,\s*NY\s+(?P<zip>\d{5})\s*$", re.IGNORECASE)
 NUMBERS = ["bldgarea", "lotarea", "numfloors", "yearbuilt", "unitsres", "numbldgs"]
 
@@ -142,13 +143,14 @@ def reasons(features: dict, top: int = 3) -> list:
 def describe(name: str, value) -> str:
     if isinstance(value, float) and pd.isna(value):
         return f"{name}: unknown"
-    return {"size_vs_comparison": f"size vs nearby homes sold: {value:.2f} times the typical",
-            "lotarea": f"lot area: {value:,.0f} sq ft",
-            "area_per_unit": f"floor area per home: {value:,.0f} sq ft",
-            "numfloors": f"floors: {value:g}",
-            "age_at_sale": f"age at sale: {value:.0f} years",
-            "zipcode": f"ZIP code: {value}",
-            "bldgclass": f"building class: {value}"}[name]
+    wording = {"size_vs_comparison": lambda v: f"size vs nearby homes sold: {v:.2f} times the typical",
+               "lotarea": lambda v: f"lot area: {v:,.0f} sq ft",
+               "area_per_unit": lambda v: f"floor area per home: {v:,.0f} sq ft",
+               "numfloors": lambda v: f"floors: {v:g}",
+               "age_at_sale": lambda v: f"age at sale: {v:.0f} years",
+               "zipcode": lambda v: f"ZIP code: {v}",
+               "bldgclass": lambda v: f"building class: {v}"}
+    return wording[name](value)  # word only this feature: a ZIP or class is text, not a number
 
 
 def predict(address: str, proposed_sale_date) -> dict:
@@ -156,6 +158,11 @@ def predict(address: str, proposed_sale_date) -> dict:
     date = parse_date(proposed_sale_date)
     lot = find_lot(address)
     features, n_comparison = _features(lot, date)
+    if n_comparison < MIN_COMPARISON_SALES:
+        raise PredictError(422, "too_few_comparison_sales",
+                           f"ZIP {lot['zipcode']} has {n_comparison} eligible sales in the 12 months before "
+                           f"{date.strftime('%Y-%m-%d')}; the model needs at least {MIN_COMPARISON_SALES} "
+                           "to know the typical price.")
     probability = score(features)
     meta = metadata()
     return {"address": address,

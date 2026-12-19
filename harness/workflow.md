@@ -41,7 +41,7 @@ One home per fact. Other files link to it.
 A3  decide on paper ──► A4  build what A3 decided ──► A5  serve what A4 built
     framing, 9 decisions,    data pipeline, label,        FastAPI: address + date
     features, glossary       models, one holdout test     → class, probability,
-                                                            reasons; drift checks
+                                                            reasons; Docker
 ```
 
 - A3's features must be buildable from an address and a date, because A5 only

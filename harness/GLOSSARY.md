@@ -117,7 +117,7 @@ The model's user: screens many Queens homes and decides which to send for a full
 _Avoid_: investor, buyer, user (when this role is meant)
 
 **Request**:
-A Queens address and a proposed sale date in 2025, sent to the model.
+A Queens address and a proposed sale date from 2025-01-02 to 2026-01-01, sent to the model.
 _Avoid_: query, input row
 
 **Response**:
@@ -134,7 +134,7 @@ Turning a **request**'s address and ZIP into a **BBL** by cleaning the address a
 _Avoid_: geocoding (that's one way to do it, not the step)
 
 **Not supported**:
-The **response** when a **request** can't be scored: the address finds no **lot**, the **lot** is a **shared mega-lot**, or its ZIP has no normal **comparison sales**.
+The **response** when a **request** can't be scored, with an error code: no **lot** (`address_not_found`), several **lots** (`ambiguous_address`), not a home or a **shared mega-lot** (`not_a_home`), or under 20 **comparison sales** (`too_few_comparison_sales`).
 _Avoid_: error, unknown
 
 **Leakage**:
@@ -148,5 +148,5 @@ _Avoid_: decay, data change
 
 **PSI**:
 Population stability index: a single number for how far a feature's
-distribution has moved between two periods; this project's **drift** measure.
+distribution has moved between two periods; used in A4 to compare January–June with July–December (A5 has no drift monitoring).
 _Avoid_: stability score
