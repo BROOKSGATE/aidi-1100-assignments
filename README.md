@@ -6,10 +6,10 @@ One project across three assignments: predict whether a Queens home sale will be
 | Assignment | What | Folder | Status |
 |---|---|---|---|
 | A3 | Harness, framing, research decisions, features (no model code) | [`project/A3/`](project/A3/) | Submitted |
-| A4 | Training data pipeline, train and compare models | [`project/A4/`](project/A4/) | In progress |
-| A5 | Serve the model with FastAPI + prediction-time pipelines | [`project/A5/`](project/A5/) | Not started |
+| A4 | Training data pipeline, train and compare models | [`project/A4/`](project/A4/) | Submitted |
+| A5 | Serve the model with FastAPI + prediction-time pipelines | [`project/A5/`](project/A5/) | In progress |
 
-Briefs: [A3](project/A3/brief.md), [A4](project/A4/brief.md). A4 results: [`project/A4/A4.md`](project/A4/A4.md)
+Briefs: [A3](project/A3/brief.md), [A4](project/A4/brief.md), [A5](project/A5/brief.md). A4 results: [`project/A4/A4.md`](project/A4/A4.md)
 
 ## Layout
 
