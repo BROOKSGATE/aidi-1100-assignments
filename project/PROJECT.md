@@ -6,15 +6,15 @@ The one place that says where the work is. Update it when a step is approved.
 
 - **Assignment:** A5
 - **Stage file:** [`harness/stages/A5-release.md`](../harness/stages/A5-release.md)
-- **Current step:** 4 approved and committed (the inference pipeline, [`A5/predict.py`](A5/predict.py)); next is step 5
-- **Next:** the human approves the step 5 plan: `/predict` in the A2 app and the Dockerfile
+- **Current step:** 5 approved and committed (`/predict` and Docker, [`A5/app/main.py`](A5/app/main.py), [`A5/Dockerfile`](A5/Dockerfile)); next is step 6
+- **Next:** the human approves the step 6 plan: the Part 5 tests
 - **Checklist:** the stage file's "Done when"
 
 | Assignment | State |
 |---|---|
 | A3 | Submitted, confirmed by the human 2026-12-15 ([`A3/plan.md`](A3/plan.md)) |
 | A4 | Submitted, confirmed by the human 2026-12-19 ([`A4/A4.md`](A4/A4.md)) |
-| A5 | In progress: step 5 of 7 (endpoint and Docker) |
+| A5 | In progress: step 6 of 7 (tests) |
 
 ## Settled in chat
 

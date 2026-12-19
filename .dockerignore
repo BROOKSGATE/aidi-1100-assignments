@@ -1,0 +1,8 @@
+# Only what the Dockerfile copies; never data, environments, notes or recordings
+*
+!project/A4/features.py
+!project/A4/model/
+!project/A5/requirements.txt
+!project/A5/predict.py
+!project/A5/import_data.py
+!project/A5/app/main.py
