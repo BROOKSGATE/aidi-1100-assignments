@@ -1,5 +1,6 @@
 """Part 2: the data contract and the import. Bad records never reach the clean data."""
 import sqlite3
+from pathlib import Path
 
 import pandas as pd
 
@@ -74,3 +75,21 @@ def test_a_sale_on_a_lot_without_a_clean_record_is_not_a_past_sale(tmp_path):
     load(db, clean_lots, clean_sales)
     with sqlite3.connect(db) as con:
         assert con.execute("select count(*) from past_sales").fetchone()[0] == 1
+
+
+DATA = Path(__file__).resolve().parents[1] / "data"
+
+
+def test_the_real_bad_lots_file_is_fully_rejected_with_reasons():
+    clean, rejects = check_lots(pd.read_csv(DATA / "bad_lots.csv", dtype=str))
+    assert len(clean) == 0 and len(rejects) == 4
+    reasons = " | ".join(rejects["reason"])
+    for word in ["ZIP", "lotarea", "BBL", "yearbuilt"]:
+        assert word in reasons
+
+
+def test_the_real_bad_sales_file_is_fully_rejected_with_reasons():
+    clean, rejects = check_sales(pd.read_csv(DATA / "bad_sales.csv", dtype=str))
+    assert len(clean) == 0 and len(rejects) == 2
+    reasons = " | ".join(rejects["reason"])
+    assert "date" in reasons and "price" in reasons

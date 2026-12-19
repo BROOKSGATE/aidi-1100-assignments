@@ -4,8 +4,10 @@ Needs the import to have run (project/data/processed/a5.sqlite).
 """
 import json
 import math
+import sqlite3
 from pathlib import Path
 
+import pandas as pd
 import pytest
 
 import predict
@@ -108,3 +110,34 @@ def test_only_sales_before_the_date_count():
     early = predict.predict(BROCHER, "2025-03-01")["comparison_sales"]
     late = predict.predict(BROCHER, "2025-12-01")["comparison_sales"]
     assert early != late
+
+
+TRAINING = Path(__file__).resolve().parents[2] / "data/processed/training_table.csv"
+
+
+@pytest.mark.skipif(not TRAINING.exists(), reason="A4 training table is missing")
+def test_parity_100_random_training_homes_have_identical_features():
+    """Same check as the A4 example, on 100 homes: serving features == training table features."""
+    table = pd.read_csv(TRAINING).sample(100, random_state=0)
+    con = sqlite3.connect(f"file:{predict.DB}?mode=ro", uri=True)
+    con.row_factory = sqlite3.Row
+    try:
+        for _, row in table.iterrows():
+            bbl = f"4{int(row['block']):05d}{int(row['lot']):04d}"
+            lot = con.execute("SELECT * FROM lots WHERE bbl = ?", (bbl,)).fetchone()
+            assert lot is not None, bbl
+            record = predict.pluto_record(dict(lot))
+            date = pd.Timestamp(row["sale_date"])
+            served = predict.build_features(record, date, predict.past_sales(record["zipcode"], date))
+            for name in EXAMPLE["features"]:
+                want, got = row[name], served[name]
+                if name == "zipcode":
+                    assert str(int(got)) == str(int(want)), (bbl, name)
+                elif name == "bldgclass":
+                    assert got == want, (bbl, name)
+                elif pd.isna(want):
+                    assert pd.isna(got), (bbl, name)
+                else:
+                    assert abs(got - want) < 1e-9, (bbl, name, got, want)
+    finally:
+        con.close()

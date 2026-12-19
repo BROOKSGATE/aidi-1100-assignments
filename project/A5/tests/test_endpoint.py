@@ -80,3 +80,11 @@ def test_a_broken_body_gets_a_clear_422_not_a_crash(body):
     response = client.post("/predict", json=body)
     assert response.status_code == 422
     assert response.json()["detail"]["error"] in {"invalid_address", "invalid_date"}
+
+
+def test_missing_database_gives_503_not_a_crash(monkeypatch, tmp_path):
+    monkeypatch.setattr(predict, "DB", tmp_path / "missing.sqlite")
+    response = post()
+    assert response.status_code == 503
+    assert response.json() == {"detail": {"error": "data_not_loaded",
+                                          "message": "Run the import and mount a5.sqlite, then try again."}}
