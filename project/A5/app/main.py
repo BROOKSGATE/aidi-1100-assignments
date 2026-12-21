@@ -66,3 +66,15 @@ def predict_sale(body: PredictRequest):
     except sqlite3.OperationalError:
         # The imported data isn't there: say how to fix it instead of crashing
         return error(503, "data_not_loaded", "Run the import and mount a5.sqlite, then try again.")
+
+
+# --- Web app: a page at / that calls /predict and shows the answer (after A5 was submitted) ---
+from fastapi.responses import FileResponse  # noqa: E402
+
+PAGE = Path(__file__).resolve().parent / "static" / "index.html"
+
+
+@app.get("/", include_in_schema=False)
+def home():
+    # One static page, no build step: it calls /predict from the browser, so the API stays the single source of answers
+    return FileResponse(PAGE)

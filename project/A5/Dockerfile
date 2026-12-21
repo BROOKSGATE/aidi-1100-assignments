@@ -14,6 +14,7 @@ COPY project/A4/features.py project/A4/features.py
 COPY project/A4/model/ project/A4/model/
 COPY project/A5/predict.py project/A5/import_data.py project/A5/
 COPY project/A5/app/main.py project/A5/app/main.py
+COPY project/A5/app/static/ project/A5/app/static/
 
 EXPOSE 8000
 CMD ["uvicorn", "main:app", "--app-dir", "project/A5/app", "--host", "0.0.0.0", "--port", "8000"]

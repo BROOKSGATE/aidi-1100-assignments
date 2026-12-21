@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queens Predict</title>
+<style>
+  :root { --ink:#16222e; --muted:#5d6b78; --line:#dde3e9; --bg:#f4f6f8; --card:#fff;
+          --brand:#1f4e79; --up:#1a7f4b; --up-bg:#e7f5ec; --down:#b3452c; --down-bg:#fbece8; --warn-bg:#fff6e0; --warn:#8a5a00; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--brand); color:#fff; padding:18px 20px; }
+  header .wrap { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  header h1 { margin:0; font-size:22px; letter-spacing:.2px; }
+  header p { margin:0; opacity:.85; font-size:14px; }
+  .wrap { max-width:760px; margin:0 auto; }
+  main { padding:20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; margin-bottom:16px; }
+  label { display:block; font-weight:600; font-size:14px; margin-bottom:6px; }
+  input { width:100%; font:inherit; padding:11px 12px; border:1px solid #c5ced7; border-radius:8px; background:#fff; }
+  input:focus { outline:3px solid #b9d3ec; border-color:var(--brand); }
+  .row { display:grid; grid-template-columns:1fr 190px; gap:14px; }
+  .examples { margin-top:10px; font-size:13px; color:var(--muted); }
+  .examples button { font:inherit; font-size:13px; border:1px solid var(--line); background:var(--bg); color:var(--ink);
+                     border-radius:999px; padding:3px 10px; margin:4px 4px 0 0; cursor:pointer; }
+  .examples button:hover { border-color:var(--brand); }
+  .go { margin-top:16px; width:100%; font:inherit; font-weight:700; font-size:17px; padding:12px; border:0; border-radius:8px;
+        background:var(--brand); color:#fff; cursor:pointer; }
+  .go:disabled { opacity:.6; cursor:wait; }
+  .verdict { border-radius:10px; padding:16px; margin-bottom:16px; }
+  .verdict.up { background:var(--up-bg); color:var(--up); }
+  .verdict.down { background:var(--down-bg); color:var(--down); }
+  .verdict .big { font-size:24px; font-weight:800; margin:0; }
+  .verdict .sub { margin:2px 0 0; color:var(--ink); }
+  .bar { position:relative; height:14px; border-radius:7px; background:#e6eaee; margin:14px 0 4px; overflow:hidden; }
+  .bar span { position:absolute; inset:0 auto 0 0; border-radius:7px; }
+  .bar i { position:absolute; left:50%; top:-2px; bottom:-2px; width:2px; background:var(--ink); opacity:.5; }
+  .scale { display:flex; justify-content:space-between; font-size:12px; color:var(--muted); }
+  h2 { font-size:15px; margin:18px 0 8px; text-transform:uppercase; letter-spacing:.6px; color:var(--muted); }
+  ul.reasons { list-style:none; padding:0; margin:0; }
+  ul.reasons li { display:flex; gap:10px; padding:9px 0; border-top:1px solid var(--line); }
+  ul.reasons li:first-child { border-top:0; }
+  .arrow { font-weight:800; width:18px; text-align:center; }
+  .arrow.up { color:var(--up); } .arrow.down { color:var(--down); }
+  dl { display:grid; grid-template-columns:auto 1fr; gap:4px 14px; margin:0; font-size:14px; }
+  dt { color:var(--muted); } dd { margin:0; font-family:Menlo, Consolas, monospace; }
+  .error { background:var(--warn-bg); color:var(--warn); border-radius:10px; padding:16px; }
+  .error .big { font-size:19px; font-weight:800; margin:0 0 4px; }
+  .error p { margin:4px 0 0; color:var(--ink); }
+  .error ul { margin:8px 0 0; color:var(--ink); }
+  footer { text-align:center; font-size:13px; color:var(--muted); padding:8px 20px 28px; }
+  footer a { color:var(--brand); }
+  .hidden { display:none; }
+  @media (max-width:560px) { .row { grid-template-columns:1fr; } header h1 { font-size:20px; } .verdict .big { font-size:21px; } }
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Queens Predict</h1><p>Will this home sell above the typical price in its ZIP?</p></div></header>
+<main class="wrap">
+  <form class="card" id="form">
+    <div class="row">
+      <div>
+        <label for="address">Queens address</label>
+        <input id="address" required autocomplete="off" placeholder="172-27 Brocher Road, Queens, NY 11434">
+      </div>
+      <div>
+        <label for="date">Proposed sale date</label>
+        <input id="date" type="date" required min="2025-01-02" max="2026-01-01" value="2025-09-15">
+      </div>
+    </div>
+    <div class="examples">Try:
+      <button type="button" data-a="172-27 Brocher Road, Queens, NY 11434">A good address</button>
+      <button type="button" data-a="104-26 126th Street, Queens, NY 11419">Two lots match</button>
+      <button type="button" data-a="114-06 Bedell Street, Queens, NY 11434">Vacant land</button>
+      <button type="button" data-a="1 Fake Street, Queens, NY 11434">No such address</button>
+    </div>
+    <button class="go" id="go" type="submit">Predict</button>
+  </form>
+
+  <section class="card hidden" id="result" aria-live="polite"></section>
+</main>
+<footer>A4's logistic regression model · PLUTO 24v2 · <a href="/docs">API docs</a></footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// A plain-words title for each error code in the A5.md spec; the server's message follows it
+const TITLES = {
+  address_not_found: "We couldn't find that address",
+  ambiguous_address: "That address matches more than one lot",
+  invalid_date: "That date isn't valid",
+  date_out_of_range: "Pick a date from 2 Jan 2025 to 1 Jan 2026",
+  invalid_address: "Check the address format",
+  not_a_home: "This lot isn't a one- to three-family home",
+  too_few_comparison_sales: "Too few recent sales nearby to judge",
+  data_not_loaded: "The data isn't loaded yet",
+};
+
+document.querySelectorAll(".examples button").forEach((b) =>
+  b.addEventListener("click", () => { $("address").value = b.dataset.a; $("form").requestSubmit(); }));
+
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const go = $("go");
+  go.disabled = true; go.textContent = "Predicting…";
+  try {
+    const response = await fetch("/predict", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ address: $("address").value.trim(), proposed_sale_date: $("date").value }),
+    });
+    const body = await response.json();
+    response.ok ? showAnswer(body) : showError(body.detail || {});
+  } catch {
+    showError({ error: "data_not_loaded", message: "Couldn't reach the server. Is the container running?" });
+  } finally {
+    go.disabled = false; go.textContent = "Predict";
+  }
+});
+
+function showAnswer(r) {
+  const up = r.above_median === 1;
+  const pct = Math.round(r.probability * 100);
+  const reasons = r.top_reasons.map((t) => {
+    const raises = t.includes("(raises");
+    const text = t.replace(/\s*\((raises|lowers) the chance\)/, "");
+    return `<li><span class="arrow ${raises ? "up" : "down"}">${raises ? "↑" : "↓"}</span>
+            <span>${esc(text)} <small style="color:var(--muted)">${raises ? "raises" : "lowers"} the chance</small></span></li>`;
+  }).join("");
+  show(`
+    <div class="verdict ${up ? "up" : "down"}">
+      <p class="big">${up ? "Likely ABOVE" : "Likely BELOW"} the ZIP median</p>
+      <p class="sub">${pct}% chance of selling above the median, from ${r.comparison_sales} recent sales nearby</p>
+      <div class="bar"><span style="width:${pct}%;background:${up ? "var(--up)" : "var(--down)"}"></span><i></i></div>
+      <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+    </div>
+    <h2>Top reasons</h2>
+    <ul class="reasons">${reasons}</ul>
+    <h2>Trace</h2>
+    <dl>
+      <dt>Address</dt><dd>${esc(r.address)}</dd>
+      <dt>Sale date</dt><dd>${esc(r.proposed_sale_date)}</dd>
+      <dt>Lot (BBL)</dt><dd>${esc(r.bbl)}</dd>
+      <dt>Model</dt><dd>${esc(r.model_version)} · ${esc(r.experiment)}</dd>
+      <dt>PLUTO</dt><dd>${esc(r.pluto_version)}</dd>
+    </dl>`);
+}
+
+function showError(d) {
+  const list = (d.candidates || []).map((c) => `<li>Lot ${esc(c.bbl)} · building class ${esc(c.bldgclass)}</li>`).join("");
+  show(`<div class="error">
+      <p class="big">${esc(TITLES[d.error] || "Something went wrong")}</p>
+      <p>${esc(d.message || "Please try again.")}</p>
+      ${list ? `<ul>${list}</ul>` : ""}
+    </div>`);
+}
+
+function show(html) {
+  const box = $("result");
+  box.innerHTML = html;
+  box.classList.remove("hidden");
+  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+</script>
+</body>
+</html>
