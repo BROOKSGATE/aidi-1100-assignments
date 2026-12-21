@@ -7,14 +7,14 @@ The one place that says where the work is. Update it when a step is approved.
 - **Assignment:** A5
 - **Stage file:** [`harness/stages/A5-release.md`](../harness/stages/A5-release.md)
 - **Current step:** 7, final check and walk test done ([`A5/evidence/final_check.md`](A5/evidence/final_check.md)); the walk test's crash and doc findings fixed; 58 tests pass
-- **Next:** the human records the A5 video (8 minutes or less) and submits A5
+- **Next:** the Learn stage for A5; then the optional app (a web page for `/predict`), on its own branch
 - **Checklist:** the stage file's "Done when"
 
 | Assignment | State |
 |---|---|
 | A3 | Submitted, confirmed by the human 2026-12-15 ([`A3/plan.md`](A3/plan.md)) |
 | A4 | Submitted, confirmed by the human 2026-12-19 ([`A4/A4.md`](A4/A4.md)) |
-| A5 | Built and on GitHub; recording and submission left |
+| A5 | Submitted with its video, confirmed by the human 2026-12-20 ([`A5/A5.md`](A5/A5.md)) |
 
 ## Settled in chat
 
@@ -30,7 +30,6 @@ Decisions the human made in chat that no other file owns yet.
 
 ## Open questions
 
-- When is A5 due? The brief has no date.
 
 ## Lessons
 

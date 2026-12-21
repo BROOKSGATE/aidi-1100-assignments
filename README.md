@@ -7,7 +7,7 @@ One project across three assignments: predict whether a Queens home sale will be
 |---|---|---|---|
 | A3 | Harness, framing, research decisions, features (no model code) | [`project/A3/`](project/A3/) | Submitted |
 | A4 | Training data pipeline, train and compare models | [`project/A4/`](project/A4/) | Submitted |
-| A5 | Serve the model with FastAPI + prediction-time pipelines | [`project/A5/`](project/A5/) | Built; recording and submission left |
+| A5 | Serve the model with FastAPI + prediction-time pipelines | [`project/A5/`](project/A5/) | Submitted |
 
 Briefs: [A3](project/A3/brief.md), [A4](project/A4/brief.md), [A5](project/A5/brief.md). A4 results: [`project/A4/A4.md`](project/A4/A4.md). A5 write-up: [`project/A5/A5.md`](project/A5/A5.md)
 
